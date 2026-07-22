@@ -1,7 +1,6 @@
 {
     "name": "fleetbase/laravel-mysql-spatial",
     "description": "MySQL spatial data types extension for Laravel x Fleetbase.",
-    "version": "1.0.2",
     "scripts": {
         "lint": "php-cs-fixer fix -v",
         "test": "phpunit -c phpunit.xml.dist",
@@ -45,8 +44,8 @@
             "Fleetbase\\LaravelMysqlSpatial\\": "src/"
         }
     },
-    "autoload-dev" : {
-        "classmap" : [
+    "autoload-dev": {
+        "classmap": [
             "tests/Unit",
             "tests/Integration"
         ]
