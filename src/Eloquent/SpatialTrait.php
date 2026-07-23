@@ -105,6 +105,13 @@ trait SpatialTrait
 
         foreach ($attributes as $attribute => &$value) {
             if (in_array($attribute, $spatial_fields) && is_string($value) && strlen($value) >= 13) {
+                // PostGIS returns geometry as hex EWKB; MySQL returns binary WKB
+                // (which contains non-hex control bytes). Leave hex EWKB for the
+                // attribute cast to parse; only MySQL WKB goes through fromWKB.
+                if (ctype_xdigit($value)) {
+                    continue;
+                }
+
                 $value = Geometry::fromWKB($value);
             }
         }
